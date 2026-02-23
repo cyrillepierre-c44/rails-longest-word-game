@@ -1,0 +1,14 @@
+<div>
+  <h1>New Game</h1>
+  <%=@letterslist%>
+</div>
+<p>-------------------------------------------------------------</p>
+<div>
+  <form action="/score" method="post" data-turbo="false">
+    <label for="word">What is the longest word you can find ?</label>
+    <input type="text" id="word" name="word">
+    <input type="submit" value="Play">
+    <input name="letters" type="hidden" value="<%@letterslist%>">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+  </form>
+</div>
